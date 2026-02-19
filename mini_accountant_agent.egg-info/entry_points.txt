@@ -1,0 +1,2 @@
+[console_scripts]
+mini_accountant = agent.cli:main

@@ -1,0 +1,18 @@
+[project]
+name = "mini-accountant-agent"
+version = "0.1.0"
+description = "Autonomous mini-accountant agent: monthly close, categorization memory, anomaly + subscription detection."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0.0",
+  "openpyxl>=3.1.0",
+  "pydantic>=2.0.0",
+  "rich>=13.0.0",
+]
+
+[project.scripts]
+mini_accountant = "agent.cli:main"
+[tool.setuptools.packages.find]
+include = ["agent*"]
+

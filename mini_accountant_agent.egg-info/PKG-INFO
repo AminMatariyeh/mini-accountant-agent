@@ -1,0 +1,91 @@
+Metadata-Version: 2.4
+Name: mini-accountant-agent
+Version: 0.1.0
+Summary: Autonomous mini-accountant agent: monthly close, categorization memory, anomaly + subscription detection.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: openpyxl>=3.1.0
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: rich>=13.0.0
+
+# Mini Accountant Agent (Python)
+
+An autonomous, goal-driven "mini accountant" that performs an end-to-end **monthly close** on standard **bank-export CSVs**:
+- Categorizes transactions using **rules + persistent merchant memory (SQLite)** to test the agent learning new categories run the month of november and BOBS THANKSGIVING BUFFET should come out which can be categorized as Meals.
+- Detects **duplicates** and **unusual amounts**
+- Finds likely **recurring subscriptions**
+- Generates **accountant-ready outputs** (Excel + Markdown + JSON)
+
+> This is a local-first prototype: no bank logins, no credentials. You point it at exported CSVs (the same format many banks/accounting tools use).
+
+## Quickstart
+
+### 1) Install
+```bash
+python -m venv .venv
+source .venv/bin/activate   # (Windows: .venv\Scripts\activate)
+pip install -e .
+```
+
+### 2) Run a demo monthly close (sample data included)
+```bash
+mini_accountant close --input data/sample_transactions.csv --month 2026-01 --out outputs
+```
+
+
+### 3) Open outputs
+- `outputs/monthly_close_2026-01.xlsx`
+- `outputs/monthly_close_2026-01.md`
+- `outputs/anomalies_2026-01.json`
+- `outputs/subscriptions_2026-01.json`
+
+## CSV format
+
+Minimum recommended columns (case-insensitive):
+- `date` (YYYY-MM-DD)
+- `description` or `merchant`
+- `amount` (positive = money out, negative = money in)  *(configurable; see `--amount-sign`)*
+
+If your bank exports different column names, use `--map` to map them (example in help).
+
+## What makes this an *agent*?
+
+This project is not a one-shot "analyzer". It has:
+- **Goal → Plan → Execute** loop for “close YYYY-MM”
+- **Tool use**: file ingestion, DB memory, anomaly logic, report generation
+- **Memory & learning**: saves merchant→category decisions in SQLite
+- **Clarification behavior**: asks follow-up questions when categorization confidence is low
+
+## Commands
+
+### Monthly close
+```bash
+mini_accountant close --input path/to/transactions.csv --month 2026-02 --out outputs
+```
+
+### View / edit learned merchant mappings
+```bash
+mini_accountant memory --list
+mini_accountant memory --set "STARBUCKS" Meals
+```
+
+### Watch a folder for new CSVs (optional)
+```bash
+mini_accountant watch --folder ~/Downloads --out outputs
+```
+`watch` requires `watchdog`. If you want it:
+```bash
+pip install watchdog
+```
+
+## Safety / Disclaimer
+This tool produces bookkeeping-style summaries and anomaly flags. It is **not** financial advice and should not be used as a substitute for a qualified accountant or tax professional.
+
+---
+
+### Project structure
+- `agent/core/` planner + memory
+- `agent/finance/` parsing, categorization, anomaly & subscription detectors, reporting
+- `agent/cli.py` CLI entrypoint
+
