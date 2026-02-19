@@ -1,6 +1,9 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+*.so
 *.egg-info/
 dist/
 build/
@@ -10,13 +13,13 @@ build/
 venv/
 env/
 
-# Local outputs
+# Local data / outputs
 outputs/
 *.xlsx
 *.db
 *.sqlite3
 .DS_Store
 
-# Caches
+# Optional: caches
 .pytest_cache/
 .mypy_cache/
