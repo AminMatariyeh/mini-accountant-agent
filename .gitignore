@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local outputs
+outputs/
+*.xlsx
+*.db
+*.sqlite3
+.DS_Store
+
+# Caches
+.pytest_cache/
+.mypy_cache/
